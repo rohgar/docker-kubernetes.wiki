@@ -11,6 +11,28 @@ This allows creation of `images` and `containers`.
 
 An **image** is a snapshot of the system w.r.t. a particular process or processes, a **container** is execution of that snapshot. Thus a `container` is an instance of an `image`.
 
-Since namespacing and control groups are a feature of the Linux OS, Mac and Windows docker installations come with virtual Linux which sits on top of the OS, and the docker runs on this virtual Linux.
+Since namespacing and control groups are a feature of the Linux OS, Mac and Windows docker installations come with a Linux virtual machine which sits on top of the OS, and the docker runs on this virtual Linux.
 
 ![](https://github.com/rohgar/docker-kubernetes/blob/master/media/images/mac_win_os.png)
+
+```
+$ docker version
+Client:
+ Version:           18.06.1-ce
+ API version:       1.38
+ Go version:        go1.10.3
+ Git commit:        e68fc7a
+ Built:             Tue Aug 21 17:21:31 2018
+ OS/Arch:           darwin/amd64 <--------
+ Experimental:      false
+
+Server:
+ Engine:
+  Version:          18.06.1-ce
+  API version:      1.38 (minimum version 1.12)
+  Go version:       go1.10.3
+  Git commit:       e68fc7a
+  Built:            Tue Aug 21 17:29:02 2018
+  OS/Arch:          linux/amd64 <--------
+  Experimental:     true
+```
