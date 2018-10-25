@@ -11,28 +11,27 @@ This allows creation of `images` and `containers`.
 
 An **image** is a snapshot of the system w.r.t. a particular process or processes, a **container** is execution of that snapshot. Thus a `container` is an instance of an `image`.
 
-Since namespacing and control groups are a feature of the Linux OS, Mac and Windows docker installations come with a Linux virtual machine which sits on top of the OS, and the docker runs on this virtual Linux.
+Since namespacing and control groups are a feature of the Linux OS, Mac and Windows docker installations come with a Linux virtual machine which sits on top of the OS, and the docker runs on this virtual Linux. Shows up as `OS/Arch: linux/amd64` in the `docker version` call.
 
 ![](https://github.com/rohgar/docker-kubernetes/blob/master/media/images/mac_win_os.png)
 
+## Docker commands
 ```
-$ docker version
-Client:
- Version:           18.06.1-ce
- API version:       1.38
- Go version:        go1.10.3
- Git commit:        e68fc7a
- Built:             Tue Aug 21 17:21:31 2018
- OS/Arch:           darwin/amd64 <--------
- Experimental:      false
+docker create <imageName>           # create a container from an image
+docker start <containerId>          # start a container (use `-a` to attach to it or get its output)
+docker run <imageName>              # create a container from an image and start it
+docker run <imageName> <cmd>        # override start command
+docker stop <containerId>           # stop a container (gracefully - SIGSTOP)
+docker kill <containerId>           # stop a container (hard stop - SIGKILL)
+docker exec -it <containerId> <cmd> # execute a container inside container
 
-Server:
- Engine:
-  Version:          18.06.1-ce
-  API version:      1.38 (minimum version 1.12)
-  Go version:       go1.10.3
-  Git commit:       e68fc7a
-  Built:            Tue Aug 21 17:29:02 2018
-  OS/Arch:          linux/amd64 <--------
-  Experimental:     true
+docker images                       # list all images
+docker ps -a                        # list all containers
+docker ps                           # list all running containers
+
+docker rmi <imageName>              # delete an image
+docker rm <containerName>           # delete a container
+docker system prune                 # removes all container/images/cache
+
+docker logs <containerId>           # get logs from a container
 ```
