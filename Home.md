@@ -16,16 +16,18 @@ Since namespacing and control groups are a feature of the Linux OS, Mac and Wind
 ![](https://github.com/rohgar/docker-kubernetes/blob/master/media/images/mac_win_os.png)
 
 ## Docker commands
-```
+```bash
 docker create <imageName>           # create a container from an image
 docker start <containerId>          # start a container (use `-a` to attach to it or get its output)
 docker run <imageName>              # create a container from an image and start it
 docker run <imageName> <cmd>        # override start command
 docker stop <containerId>           # stop a container (gracefully - SIGSTOP)
 docker kill <containerId>           # stop a container (hard stop - SIGKILL)
-docker exec -it <containerId> <cmd> # execute a container inside container
+docker exec -it <containerId> <cmd> # execute a command inside container
+docker run -it <containerId> <cmd>  # create a container from an image and start it and execute a command inside it
 # the -i connects user input to the running containers STDIN
 # -t makes it look nicer, else we only see minimal output/err.
+# using run with -it as compared to exec, the only drawback is that we won't be able to run the container with a command and then exec into it i.e. we will have to execute that command manually when we run with -it
 
 docker images                       # list all images
 docker ps -a                        # list all containers
@@ -36,6 +38,9 @@ docker rm <containerName>           # delete a container
 docker system prune                 # removes all container/images/cache
 
 docker logs <containerId>           # get logs from a container
+
+ctrl + d                            # exit from inside running container 
+ctrl + p + q                        # exit from inside running container but keep it runnign 
 ```
 
 Any process has 3 channels in linux: 
