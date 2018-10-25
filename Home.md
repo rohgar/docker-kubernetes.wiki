@@ -47,3 +47,19 @@ Any process has 3 channels in linux:
 * `STDIN`: for accepting input
 * `STDOUT`: for returning output
 * `STDERR`: for returning errors
+
+
+## Creating Docker Images
+
+A `Dockerfile` is a text file that defines a docker image using a set of instructions. The Docker client reads and passes on to the Docker server which generates an image on the definition.
+
+Sample Dockerfile to create a redis server:
+```
+FROM alpine
+RUN apk add --update redis
+CMD ["redis-server"]
+```
+To build an image from this Docker file:
+```
+docker build .     # build a docker image from a Dockerfile in the same directory
+```
