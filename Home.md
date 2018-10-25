@@ -24,6 +24,8 @@ docker run <imageName> <cmd>        # override start command
 docker stop <containerId>           # stop a container (gracefully - SIGSTOP)
 docker kill <containerId>           # stop a container (hard stop - SIGKILL)
 docker exec -it <containerId> <cmd> # execute a container inside container
+# the -i connects user input to the running containers STDIN
+# -t makes it look nicer, else we only see minimal output/err.
 
 docker images                       # list all images
 docker ps -a                        # list all containers
@@ -35,3 +37,8 @@ docker system prune                 # removes all container/images/cache
 
 docker logs <containerId>           # get logs from a container
 ```
+
+Any process has 3 channels in linux: 
+* `STDIN`: for accepting input
+* `STDOUT`: for returning output
+* `STDERR`: for returning errors
