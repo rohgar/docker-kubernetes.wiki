@@ -54,16 +54,12 @@ Any process has 3 channels in linux:
 A `Dockerfile` is a text file that defines a docker image using a set of instructions. The Docker client reads and passes on to the Docker server which generates an image on the definition.
 
 Sample Dockerfile to create a redis server:
-```
+```dockerfile
 FROM alpine
 RUN apk add --update redis
 CMD ["redis-server"]
 ```
-To build an image from this Docker file:
-```
-docker build .     # build a docker image from a Dockerfile in the same directory
-```
-This generates an output:
+To build an image from this Docker file we use the `build` command. This generates an output:
 ```
 # docker build .
 Sending build context to Docker daemon  50.69kB
@@ -103,4 +99,22 @@ Step 3/3 : CMD ["redis-server"]
 Successfully built 8c1907d53860
 ```
 
-### Docker build caches
+**Docker tags:** used with a `-t` flag to tag images. Convention is `<yourid>/<reponame>:<version>`. The id and reponame can be used to run the image. When no tag is specified, the latest image is run.
+Eg. 
+```bash
+docker build . -t garroh/myredisinstance:latest
+# to run the latest version:
+docker run garoh/myredisinstance 
+# to run a specific version:
+docker run garoh/myredisinstance:0.0.1
+```
+
+Commands:
+```bash
+docker build .                                  # build a docker image from a Dockerfile in the same directory
+docker build . -t <yourid>/<reponame>:<version> # build with a tag
+```
+We can also create a image from a container:
+```bash
+docker commit -c 'CMD <startup-command>' <containerId>
+```
