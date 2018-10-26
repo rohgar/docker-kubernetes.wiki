@@ -99,14 +99,20 @@ Step 3/3 : CMD ["redis-server"]
 Successfully built 8c1907d53860
 ```
 
-**Docker tags:** used with a `-t` flag to tag images. Convention is `<yourid>/<reponame>:<version>`. The id and reponame can be used to run the image. When no tag is specified, the latest image is run.
+#### Docker tags and names:
+Docker build command is used with a `-t` flag to tag images. 
+
+Convention for a tag is `<yourid>/<reponame>:<version>`. The id and reponame can be used to run the image. When no tag is specified, the latest image is run.
+
 Eg. 
 ```bash
-docker build . -t garroh/myredisinstance:latest
+docker build . -t garroh/myredisinstance:latest -n myredisimage
 # to run the latest version:
 docker run garoh/myredisinstance 
 # to run a specific version:
 docker run garoh/myredisinstance:0.0.1
+# to run the latest with a container name to use instead of id
+docker run garoh/myredisintance --name myrediscontainer
 ```
 
 Commands:
@@ -114,7 +120,8 @@ Commands:
 docker build .                                  # build a docker image from a Dockerfile in the same directory
 docker build . -t <yourid>/<reponame>:<version> # build with a tag
 ```
-We can also create a image from a container:
+
+#### We can also create a image from a container:
 ```bash
 docker commit -c 'CMD <startup-command>' <containerId>
 ```
