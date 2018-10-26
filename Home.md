@@ -63,3 +63,44 @@ To build an image from this Docker file:
 ```
 docker build .     # build a docker image from a Dockerfile in the same directory
 ```
+This generates an output:
+```
+# docker build .
+Sending build context to Docker daemon  50.69kB
+Step 1/3 : FROM alpine
+ ---> 196d12cf6ab1
+Step 2/3 : RUN apk add --update redis
+ ---> Running in 444eff838d18
+fetch http://dl-cdn.alpinelinux.org/alpine/v3.8/main/x86_64/APKINDEX.tar.gz
+fetch http://dl-cdn.alpinelinux.org/alpine/v3.8/community/x86_64/APKINDEX.tar.gz
+(1/1) Installing redis (4.0.11-r0)
+Executing redis-4.0.11-r0.pre-install
+Executing redis-4.0.11-r0.post-install
+Executing busybox-1.28.4-r1.trigger
+OK: 6 MiB in 14 packages
+Removing intermediate container 444eff838d18
+ ---> 93570a833790
+Step 3/3 : CMD ["redis-server"]
+ ---> Running in c34b57caaef6
+Removing intermediate container c34b57caaef6
+ ---> 8c1907d53860
+Successfully built 8c1907d53860
+```
+As seen, output of each instruction is a separate temporary image, and image that is generated after the final instruction is the final output image. That is the id of the image that is seen in the output of `docker images`
+
+Docker saves these intermediate images in its cache, and whenever the same or any other image is build which has the same sequence of dependencies, it reuses these images to build new images faster.
+```
+# docker build .
+Sending build context to Docker daemon  50.69kB
+Step 1/3 : FROM alpine
+ ---> 196d12cf6ab1
+Step 2/3 : RUN apk add --update redis
+ ---> Using cache
+ ---> 93570a833790
+Step 3/3 : CMD ["redis-server"]
+ ---> Using cache
+ ---> 8c1907d53860
+Successfully built 8c1907d53860
+```
+
+### Docker build caches
